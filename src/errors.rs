@@ -1,8 +1,4 @@
-use solana_program::{
-    decode_error::DecodeError,
-    msg,
-    program_error::{PrintProgramError, ProgramError},
-};
+use solana_program::program_error::ProgramError;
 use thiserror::Error;
 #[derive(Clone, Copy, Debug, Eq, Error, num_derive::FromPrimitive, PartialEq)]
 pub enum MarinadeFinanceError {
@@ -186,22 +182,5 @@ pub enum MarinadeFinanceError {
 impl From<MarinadeFinanceError> for ProgramError {
     fn from(e: MarinadeFinanceError) -> Self {
         ProgramError::Custom(e as u32)
-    }
-}
-impl<T> DecodeError<T> for MarinadeFinanceError {
-    fn type_of() -> &'static str {
-        "MarinadeFinanceError"
-    }
-}
-impl PrintProgramError for MarinadeFinanceError {
-    fn print<E>(&self)
-    where
-        E: 'static
-            + std::error::Error
-            + DecodeError<E>
-            + PrintProgramError
-            + num_traits::FromPrimitive,
-    {
-        msg!(&self.to_string());
     }
 }
